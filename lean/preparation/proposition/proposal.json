@@ -1,0 +1,136 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every such triple $(r,K,k)$, does there exist $\\varepsilon>0$ such that for every $t>0$ with $t<\\varepsilon$ or $t>1/\\varepsilon$, the maximizers of $p_t(a)$ over $a\\in\\{0,\\ldots,K\\}$ are exactly the ones below?",
+      "id": "scope-and-extreme-threshold",
+      "lean_fragment": "∃ ε > 0, ∀ t : ℝ, 0 < t → (t < ε ∨ 1 / ε < t) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $2k+1<K$, the unique maximizer is $k$.",
+      "id": "low-density-mode",
+      "lean_fragment": "(2 * k + 1 < K → ∀ b ≤ K, b ≠ k → π t s b < π t s k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $K<2k+1$, the unique maximizer is $k+1$.",
+      "id": "high-density-mode",
+      "lean_fragment": "(K < 2 * k + 1 → ∀ b ≤ K, b ≠ k + 1 → π t s b < π t s (k + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $2k+1=K$, then $k$ and $k+1$ tie and both have strictly larger probability than every other allowed occupation.",
+      "id": "central-tie",
+      "lean_fragment": "      (2 * k + 1 = K → π t s k = π t s (k + 1) ∧\n        ∀ b ≤ K, b ≠ k → b ≠ k + 1 → π t s b < π t s k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider the $(q,t)$ asymmetric $K$-exclusion process on a ring with $L=2r$ sites and capacity $K$ at each site. Let $r,K,k$ be integers with $r\\ge 2$, $K\\ge 1$, and $0\\le k<K$. Take $n=(2k+1)r$ particles, so the mean occupation is $n/L=k+1/2$. The configuration space is",
+      "id": "ring-and-half-integer-density",
+      "lean_fragment": "  ∀ r K k : ℕ, ∀ hr : 2 ≤ r, 1 ≤ K → k < K →\n    let π := AyyerMisraModeTarget.occProb K (2 * r) ((2 * k + 1) * r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\Omega_{L,n}=\\Bigl\\{\\eta\\in\\{0,\\ldots,K\\}^{L}:\\ \\sum_{i=1}^{L}\\eta_i=n\\Bigr\\}.",
+      "id": "configuration-space",
+      "lean_fragment": "def AyyerMisraModeTarget.configs (K L n : ℕ) : Finset (Fin L → Fin (K + 1)) :=\n  univ.filter fun η => ∑ i, (η i : ℕ) = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "[m]_t=\\sum_{j=0}^{m-1}t^j,\\qquad\n[m]_t!=\\prod_{j=1}^{m}[j]_t,\\qquad\nB_t(K,a)=\\frac{[K]_t!}{[K-a]_t!\\,[a]_t!}.",
+      "id": "t-integers-factorials-and-binomials",
+      "lean_fragment": "noncomputable def AyyerMisraModeTarget.qnum (t : ℝ) (k : ℕ) : ℝ :=\n  ∑ j ∈ range k, t ^ j\n\nnoncomputable def AyyerMisraModeTarget.qfact (t : ℝ) (k : ℕ) : ℝ :=\n  ∏ j ∈ range k, AyyerMisraModeTarget.qnum t (j + 1)\n\nnoncomputable def AyyerMisraModeTarget.qbinom (t : ℝ) (k i : ℕ) : ℝ :=\n  if i ≤ k then\n    AyyerMisraModeTarget.qfact t k /\n      (AyyerMisraModeTarget.qfact t (k - i) * AyyerMisraModeTarget.qfact t i)\n  else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "w_t(\\eta)=\\prod_{i=1}^{L}t^{(\\eta_i-1)(\\eta_i-2)/2} B_t(K,\\eta_i),\\qquad",
+      "id": "stationary-weight",
+      "lean_fragment": "noncomputable def AyyerMisraModeTarget.wt (K L : ℕ) (t : ℝ)\n    (η : Fin L → Fin (K + 1)) : ℝ :=\n  ∏ i, t ^ (((η i : ℕ) * (η i : ℕ) + 2 - 3 * (η i : ℕ)) / 2) *\n    AyyerMisraModeTarget.qbinom t K (η i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p_t(a)=\\frac{\\displaystyle\\sum_{\\substack{\\eta\\in\\Omega_{L,n}\\\\\\eta_1=a}} w_t(\\eta)}\n{\\displaystyle\\sum_{\\eta\\in\\Omega_{L,n}}w_t(\\eta)}.",
+      "id": "normalized-first-site-marginal",
+      "lean_fragment": "noncomputable def AyyerMisraModeTarget.occProb (K L n : ℕ) (t : ℝ)\n    (s : Fin L) (a : ℕ) : ℝ :=\n  (∑ η ∈ (AyyerMisraModeTarget.configs K L n).filter (fun η => (η s : ℕ) = a),\n    AyyerMisraModeTarget.wt K L t η) /\n    ∑ η ∈ AyyerMisraModeTarget.configs K L n, AyyerMisraModeTarget.wt K L t η",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The stationary law is independent of the asymmetry parameter $q\\ge 0$.",
+      "id": "asymmetry-parameter",
+      "lean_fragment": "noncomputable def AyyerMisraModeTarget.occProb (K L n : ℕ) (t : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $m=0$, the empty sum is $0$ and the empty product is $1$.",
+      "id": "empty-sum-and-product",
+      "lean_fragment": "noncomputable def AyyerMisraModeTarget.qnum (t : ℝ) (k : ℕ) : ℝ :=\n  ∑ j ∈ range k, t ^ j\n\nnoncomputable def AyyerMisraModeTarget.qfact (t : ℝ) (k : ℕ) : ℝ :=\n  ∏ j ∈ range k, AyyerMisraModeTarget.qnum t (j + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2ec82abaee87dbbb5e19cebb9d2d717b46e4d036",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the complete extreme-regime classification for all admissible rings with more than two sites. It expresses the three cases as strict comparisons with all other allowed occupations and includes equality of the adjacent pair at central filling.",
+      "credit": "Arvind Ayyer and Samarth Misra posed the mode question in Section 4.5 of arXiv:2310.03343v2 (2024). Equation (75) gives the two-site adjacent tie and Section 3.2 supplies the central tie. The fixed TrureTuring result proves the full extreme-regime target for rings with more than two sites.",
+      "motivation": "Ayyer and Misra ask which adjacent occupations maximize the stationary one-site probability at half-integer mean occupation when the deformation parameter t is sufficiently small or sufficiently large. Both adjacent occupations have the same leading contribution, so their ordering requires a finer comparison.",
+      "statement": "For every such triple $(r,K,k)$, does there exist $\\varepsilon>0$ such that for every $t>0$ with $t<\\varepsilon$ or $t>1/\\varepsilon$, the maximizers of $p_t(a)$ over $a\\in\\{0,\\ldots,K\\}$ are exactly the ones below?\n\n- If $2k+1<K$, the unique maximizer is $k$.\n- If $K<2k+1$, the unique maximizer is $k+1$.\n- If $2k+1=K$, then $k$ and $k+1$ tie and both have strictly larger probability than every other allowed occupation.",
+      "title": "Ayyer–Misra’s one-site mode at half-integer density in the extreme regimes of the asymmetric K-exclusion process"
+    },
+    "zh": {
+      "contribution": "冻结目标对所有超过两个格点的合格环给出完整的极端参数众数分类，按填充率分别写出对其他允许占据数的严格不等式，并在中心填充时给出相邻两个占据数的概率相等。",
+      "credit": "Arvind Ayyer 与 Samarth Misra 在 arXiv:2310.03343v2（2024）第 4.5 节提出众数问题。式 (75) 给出两格点的相邻平局，第 3.2 节给出中心填充的对称性。固定的 TrureTuring 定理证明超过两个格点时的完整极端参数命题。",
+      "motivation": "Ayyer 与 Misra 询问，当平均占据数为半整数且变形参数 t 充分小或充分大时，相邻的两个占据数中哪些使单格点平稳概率最大。两者的首项贡献相同，因此需要进一步比较。",
+      "statement": "对每个满足条件的 $(r,K,k)$，是否存在 $\\varepsilon>0$，使得对所有满足 $t<\\varepsilon$ 或 $t>1/\\varepsilon$ 的 $t>0$，$p_t(a)$ 在 $a\\in\\{0,\\ldots,K\\}$ 上的最大值恰在下述占据数处取得？\n\n- 若 $2k+1<K$，则唯一的众数为 $k$。\n- 若 $K<2k+1$，则唯一的众数为 $k+1$。\n- 若 $2k+1=K$，则 $k$ 与 $k+1$ 的概率相等，并且严格大于所有其他允许的占据数的概率。",
+      "title": "Ayyer–Misra 非对称 K 排斥过程中半整数密度在极端参数下的单格点众数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-225522-951F-ayyer-misra-2023-half-density-most-likely-occupation",
+  "review_scope": {
+    "boundary_cases": "The two-site case is covered separately in the source. The finite formulas include empty sums and products, endpoint occupancies 0 and K, and central filling at K equal to 1, where the two tied candidates exhaust the allowed occupations.",
+    "correspondence": {
+      "conclusion": "For each admissible triple one positive epsilon works in both tails. Below central filling k strictly beats all other occupations, above central filling k+1 does, and at central filling the two tie and strictly beat any remaining occupation.",
+      "correspondence": "The frozen README and Lean fragments identify the same finite law and compare the same allowed occupations at the first site. Since r is positive, n compared with KL/2 has the same direction as 2k+1 compared with K.",
+      "definitions": "Equations (1), (4), (8), and (9) give the configuration set and t-functions. Equations (11)–(13) give the weight and normalization, whose first-site marginal is equation (17). The frozen sums and products implement these expressions.",
+      "hypotheses": "For a ring with L greater than two, half-integer mean requires L even, hence L equals 2r and r is at least two. Capacity K is positive, k is a natural below K, and n equals (2k+1)r. The deformation parameter t is a positive real.",
+      "reviewer": "site-review--n_IYe8aqIlgrvlOhyUJ03DrCcreT5xdi9E2_omg8sA",
+      "scope": "The recorded question concerns the extreme-regime mode for L greater than two. The two detailed coefficient assertions in Section 4.5 are independent source claims. The two-site instance is addressed by equation (75), and intermediate parameters form a separate question.",
+      "source_statement": "On pages 21–22, Section 4.5 asks which adjacent occupation is most likely at half-integer mean occupation for small and large positive t. The target states the mode consequence suggested by the ordering direction of item 2 and incorporates the central tie explained after item 3."
+    },
+    "dependencies": "The source proves the stationary weight and independence of q in Section 3. The target uses Mathlib finite sums and products of explicitly defined weights. The separate Solution.lean binds the fixed TrureTuring result at b253d330cf4d798996da941c53ba792e34f46e40.",
+    "domains": "Lean natural numbers supply the integrality and lower bounds for r, K, k and competitors. Fin L indexes sites and Fin (K+1) indexes occupations 0 through K. The deformation parameter t and the probabilities are real.",
+    "nonvacuity": "An admissible ring can have r sites occupied by k and r by k+1, giving the required n. Every weight is positive for t>0, so the probability denominator is positive. Both strict parameter tails are nonempty for every positive epsilon.",
+    "preparer": "site-publication-2ec82abaee87dbbb5e19cebb9d2d717b46e4d036",
+    "reviewer": "site-review--n_IYe8aqIlgrvlOhyUJ03DrCcreT5xdi9E2_omg8sA",
+    "source_sha256": "0e34b0d104e3ae4d5084bbec581118a0ac032f3f727e022c690b5ce7d338a023",
+    "target_digest": "b0ce26f952f38a183d2fa5b57deeabeba08abf9a1271c3f5e14a771095ada922"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arvind Ayyer",
+      "Samarth Misra"
+    ],
+    "locator": "arXiv:2310.03343v2, §4.5, pp. 21–22. The last paragraph on p. 21 asks which adjacent occupation is most likely. The three items on p. 22 give the proposed ordering for L > 2 through coefficient comparisons.",
+    "path": "README.md",
+    "prior_credit": "Ayyer and Misra posed the mode question in §4.5 of arXiv:2310.03343v2. They established the adjacent tie for L = 2 in Eq. (75) and at central filling by §3.2. The cited fixed TrureTuring theorem proves the full extreme-regime classification for every admissible even L > 2.",
+    "revision": "2ec82abaee87dbbb5e19cebb9d2d717b46e4d036",
+    "sha256": "0e34b0d104e3ae4d5084bbec581118a0ac032f3f727e022c690b5ce7d338a023"
+  },
+  "source_digest": "0e34b0d104e3ae4d5084bbec581118a0ac032f3f727e022c690b5ce7d338a023",
+  "sources": {
+    "README.md": {
+      "sha256": "0e34b0d104e3ae4d5084bbec581118a0ac032f3f727e022c690b5ce7d338a023"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\nnoncomputable def AyyerMisraModeTarget.qnum (t : ℝ) (k : ℕ) : ℝ :=\n  ∑ j ∈ range k, t ^ j\n\nnoncomputable def AyyerMisraModeTarget.qfact (t : ℝ) (k : ℕ) : ℝ :=\n  ∏ j ∈ range k, AyyerMisraModeTarget.qnum t (j + 1)\n\nnoncomputable def AyyerMisraModeTarget.qbinom (t : ℝ) (k i : ℕ) : ℝ :=\n  if i ≤ k then\n    AyyerMisraModeTarget.qfact t k /\n      (AyyerMisraModeTarget.qfact t (k - i) * AyyerMisraModeTarget.qfact t i)\n  else 0\n\nnoncomputable def AyyerMisraModeTarget.wt (K L : ℕ) (t : ℝ)\n    (η : Fin L → Fin (K + 1)) : ℝ :=\n  ∏ i, t ^ (((η i : ℕ) * (η i : ℕ) + 2 - 3 * (η i : ℕ)) / 2) *\n    AyyerMisraModeTarget.qbinom t K (η i)\n\ndef AyyerMisraModeTarget.configs (K L n : ℕ) : Finset (Fin L → Fin (K + 1)) :=\n  univ.filter fun η => ∑ i, (η i : ℕ) = n\n\nnoncomputable def AyyerMisraModeTarget.occProb (K L n : ℕ) (t : ℝ)\n    (s : Fin L) (a : ℕ) : ℝ :=\n  (∑ η ∈ (AyyerMisraModeTarget.configs K L n).filter (fun η => (η s : ℕ) = a),\n    AyyerMisraModeTarget.wt K L t η) /\n    ∑ η ∈ AyyerMisraModeTarget.configs K L n, AyyerMisraModeTarget.wt K L t η\n\n/-- The one-site mode classification in the two extreme regimes of the parameter. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r K k : ℕ, ∀ hr : 2 ≤ r, 1 ≤ K → k < K →\n    let π := AyyerMisraModeTarget.occProb K (2 * r) ((2 * k + 1) * r)\n    let s : Fin (2 * r) := ⟨0, by omega⟩\n    ∃ ε > 0, ∀ t : ℝ, 0 < t → (t < ε ∨ 1 / ε < t) →\n      (2 * k + 1 < K → ∀ b ≤ K, b ≠ k → π t s b < π t s k) ∧\n      (K < 2 * k + 1 → ∀ b ≤ K, b ≠ k + 1 → π t s b < π t s (k + 1)) ∧\n      (2 * k + 1 = K → π t s k = π t s (k + 1) ∧\n        ∀ b ≤ K, b ≠ k → b ≠ k + 1 → π t s b < π t s k)\n",
+    "state": "preparing",
+    "target_digest": "b0ce26f952f38a183d2fa5b57deeabeba08abf9a1271c3f5e14a771095ada922"
+  },
+  "target_id": "proposition"
+}
