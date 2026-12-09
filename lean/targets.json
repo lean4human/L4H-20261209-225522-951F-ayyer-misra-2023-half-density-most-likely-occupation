@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-225522-951F-ayyer-misra-2023-half-density-most-likely-occupation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every such triple $(r,K,k)$, does there exist $\\varepsilon>0$ such that for every $t>0$ with $t<\\varepsilon$ or $t>1/\\varepsilon$, the maximizers of $p_t(a)$ over $a\\in\\{0,\\ldots,K\\}$ are exactly the ones below?\n\n- If $2k+1<K$, the unique maximizer is $k$.\n- If $K<2k+1$, the unique maximizer is $k+1$.\n- If $2k+1=K$, then $k$ and $k+1$ tie and both have strictly larger probability than every other allowed occupation.",
+          "title": "Ayyer–Misra’s one-site mode at half-integer density in the extreme regimes of the asymmetric K-exclusion process",
+          "value": "At half-integer mean occupation the two adjacent occupations have the same leading contribution at both parameter extremes. The question asks which occupation maximizes the one-site probability at sufficiently small and sufficiently large positive parameters."
+        },
+        "zh": {
+          "statement": "对每个满足条件的 $(r,K,k)$，是否存在 $\\varepsilon>0$，使得对所有满足 $t<\\varepsilon$ 或 $t>1/\\varepsilon$ 的 $t>0$，$p_t(a)$ 在 $a\\in\\{0,\\ldots,K\\}$ 上的最大值恰在下述占据数处取得？\n\n- 若 $2k+1<K$，则唯一的众数为 $k$。\n- 若 $K<2k+1$，则唯一的众数为 $k+1$。\n- 若 $2k+1=K$，则 $k$ 与 $k+1$ 的概率相等，并且严格大于所有其他允许的占据数的概率。",
+          "title": "Ayyer–Misra 非对称 K 排斥过程中半整数密度在极端参数下的单格点众数",
+          "value": "平均占据数为半整数时，相邻的两个占据数在两个参数极端的首项贡献相同。该问题询问参数充分小或充分大时，哪些占据数取得单格点概率的最大值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arvind Ayyer",
+          "Samarth Misra"
+        ],
+        "locator": "arXiv:2310.03343v2, §4.5, pp. 21–22. The last paragraph on p. 21 asks which adjacent occupation is most likely. The three items on p. 22 give the proposed ordering for L > 2 through coefficient comparisons.",
+        "path": "README.md",
+        "prior_credit": "Ayyer and Misra posed the mode question in §4.5 of arXiv:2310.03343v2. They established the adjacent tie for L = 2 in Eq. (75) and at central filling by §3.2. The cited fixed TrureTuring theorem proves the full extreme-regime classification for every admissible even L > 2.",
+        "revision": "2ec82abaee87dbbb5e19cebb9d2d717b46e4d036",
+        "sha256": "0e34b0d104e3ae4d5084bbec581118a0ac032f3f727e022c690b5ce7d338a023"
+      },
+      "state": "preparing",
+      "target_digest": "b0ce26f952f38a183d2fa5b57deeabeba08abf9a1271c3f5e14a771095ada922"
+    }
+  }
 }
