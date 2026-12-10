@@ -24,6 +24,30 @@
           "value": "平均占据数为半整数时，相邻的两个占据数在两个参数极端的首项贡献相同。该问题询问参数充分小或充分大时，哪些占据数取得单格点概率的最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "The two-site case is covered separately in the source. The finite formulas include empty sums and products, endpoint occupancies 0 and K, and central filling at K equal to 1, where the two tied candidates exhaust the allowed occupations.",
+        "correspondence": {
+          "conclusion": "For each admissible triple one positive epsilon works in both tails. Below central filling k strictly beats all other occupations, above central filling k+1 does, and at central filling the two tie and strictly beat any remaining occupation.",
+          "correspondence": "The frozen README and Lean fragments identify the same finite law and compare the same allowed occupations at the first site. Since r is positive, n compared with KL/2 has the same direction as 2k+1 compared with K.",
+          "definitions": "Equations (1), (4), (8), and (9) give the configuration set and t-functions. Equations (11)–(13) give the weight and normalization, whose first-site marginal is equation (17). The frozen sums and products implement these expressions.",
+          "hypotheses": "For a ring with L greater than two, half-integer mean requires L even, hence L equals 2r and r is at least two. Capacity K is positive, k is a natural below K, and n equals (2k+1)r. The deformation parameter t is a positive real.",
+          "reviewer": "site-review--n_IYe8aqIlgrvlOhyUJ03DrCcreT5xdi9E2_omg8sA",
+          "scope": "The recorded question concerns the extreme-regime mode for L greater than two. The two detailed coefficient assertions in Section 4.5 are independent source claims. The two-site instance is addressed by equation (75), and intermediate parameters form a separate question.",
+          "source_statement": "On pages 21–22, Section 4.5 asks which adjacent occupation is most likely at half-integer mean occupation for small and large positive t. The target states the mode consequence suggested by the ordering direction of item 2 and incorporates the central tie explained after item 3."
+        },
+        "dependencies": "The source proves the stationary weight and independence of q in Section 3. The target uses Mathlib finite sums and products of explicitly defined weights. The separate Solution.lean binds the fixed TrureTuring result at b253d330cf4d798996da941c53ba792e34f46e40.",
+        "domains": "Lean natural numbers supply the integrality and lower bounds for r, K, k and competitors. Fin L indexes sites and Fin (K+1) indexes occupations 0 through K. The deformation parameter t and the probabilities are real.",
+        "evidence": {
+          "audit_sha256": "cc7b8a258a34bf78d493b96823de17c32bac3d4f5a72df61e36d363417d3c1ac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c971a07ff5c16c6217a43adb45784f22e8ae222a4b37813e20af2d09c536756"
+        },
+        "nonvacuity": "An admissible ring can have r sites occupied by k and r by k+1, giving the required n. Every weight is positive for t>0, so the probability denominator is positive. Both strict parameter tails are nonempty for every positive epsilon.",
+        "preparer": "site-publication-2ec82abaee87dbbb5e19cebb9d2d717b46e4d036",
+        "reviewer": "site-review--n_IYe8aqIlgrvlOhyUJ03DrCcreT5xdi9E2_omg8sA",
+        "source_sha256": "0e34b0d104e3ae4d5084bbec581118a0ac032f3f727e022c690b5ce7d338a023",
+        "target_digest": "b0ce26f952f38a183d2fa5b57deeabeba08abf9a1271c3f5e14a771095ada922"
+      },
       "source": {
         "authors": [
           "Arvind Ayyer",
@@ -35,7 +59,7 @@
         "revision": "2ec82abaee87dbbb5e19cebb9d2d717b46e4d036",
         "sha256": "0e34b0d104e3ae4d5084bbec581118a0ac032f3f727e022c690b5ce7d338a023"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b0ce26f952f38a183d2fa5b57deeabeba08abf9a1271c3f5e14a771095ada922"
     }
   }
